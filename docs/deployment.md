@@ -41,6 +41,33 @@ FLUSH PRIVILEGES;
 
 ## 3. Production environment
 
+### Shared hosting: missing Vite manifest
+
+If Laravel reports `Vite manifest not found at: /home/hhtechno/public_html/public/build/manifest.json`, the compiled frontend assets are missing from the upload. The `public/build` directory is intentionally ignored by Git; cloning or uploading tracked source files does not include it.
+
+Build locally from the project root:
+
+```bash
+npm ci
+npm run build
+```
+
+Upload the **entire** generated `public/build` folder to `/home/hhtechno/public_html/public/build`. It must contain `manifest.json` and the `assets` directory together. Uploading only the manifest will leave the CSS and JavaScript missing. A build archive containing a top-level `build` directory should be extracted inside `/home/hhtechno/public_html/public`.
+
+Remove `public/hot` on the server if present, then run from `/home/hhtechno/public_html`:
+
+```bash
+php artisan optimize:clear
+```
+
+Set `APP_ENV=production` and `APP_DEBUG=false` in the server's `.env`. Configure the domain document root to `/home/hhtechno/public_html/public` so the application is served at `https://hbtechnology.co.ke/` and application files outside `public` are not web-accessible. If configuration was previously cached, rebuild it after updating the environment:
+
+```bash
+php artisan config:cache
+```
+
+Include `public/build` in every deployment, or run the asset build on the server before activating each release.
+
 Start from `.env.example` and replace every placeholder. Critical values:
 
 ```dotenv
