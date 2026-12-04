@@ -15,8 +15,8 @@
         <aside class="tajira-sidebar fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-ink-950 text-white transition-transform lg:translate-x-0" :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
             <div class="flex h-16 items-center justify-between border-b border-white/10 px-4">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
-                    <img src="{{ asset('images/logo-mark.svg') }}" alt="" width="34" height="34" class="h-8 w-8">
-                    <span class="tajira-brand">Tajira<small>Admin Panel</small></span>
+                    <img src="{{ asset('images/hb-logo.png') }}" alt="HB Technology" width="48" height="48" class="h-12 w-12 shrink-0 object-contain">
+                    <span class="tajira-brand">HB Technology<small>Admin Panel</small></span>
                 </a>
                 <button type="button" class="rounded p-1 text-white/70 hover:text-white lg:hidden" @click="sidebarOpen = false" aria-label="Close menu">✕</button>
             </div>
