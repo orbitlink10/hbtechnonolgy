@@ -12,7 +12,7 @@ class PublicationWorkflowTest extends TestCase
 {
     use CreatesStoreData, RefreshDatabase;
 
-    public function test_admin_can_preview_a_draft_product(): void
+    public function test_product_preview_route_is_removed(): void
     {
         $admin = $this->admin();
         $product = $this->product([
@@ -21,12 +21,8 @@ class PublicationWorkflowTest extends TestCase
         ]);
 
         $this->actingAs($admin)
-            ->get(route('admin.products.preview', $product))
-            ->assertOk()
-            ->assertSee($product->name)
-            ->assertSee('noindex,nofollow', false)
-            ->assertViewHas('selectedVariant', null)
-            ->assertViewHas('relatedProducts', fn ($products) => $products->isEmpty());
+            ->get('/admin/products/'.$product->slug.'/preview')
+            ->assertNotFound();
 
         $this->get(route('products.show', $product))->assertNotFound();
     }

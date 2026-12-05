@@ -80,7 +80,9 @@
                             <td>{{ $product->stock_quantity }}<small class="tajira-product-detail">{{ $product->reserved_quantity }} reserved<br>{{ ucwords(str_replace('_', ' ', $product->status)) }}</small></td>
                             <td>{{ $product->primaryCategory?->name ?: 'Uncategorised' }}</td>
                             <td><div class="tajira-product-actions">
-                                <a class="preview" href="{{ route('admin.products.preview', $product) }}" target="_blank" rel="noopener">Preview</a>
+                                @if($product->isPublished())
+                                    <a class="preview" href="{{ route('products.show', $product) }}" target="_blank" rel="noopener">View</a>
+                                @endif
                                 @can('catalogue.manage')
                                     <a class="update" href="{{ route('admin.products.edit', $product) }}">Update</a>
                                     <form method="post" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Delete this product? This is a soft delete.');">@csrf @method('delete')<button class="delete" type="submit">Delete</button></form>

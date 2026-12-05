@@ -25,6 +25,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+// Serve uploaded product images when the host has no public storage link.
+Route::get('/storage/products/{productId}/{filename}', \App\Http\Controllers\Storefront\ProductImageController::class)
+    ->whereNumber('productId')
+    ->where('filename', '[A-Za-z0-9_-]+\.(?:webp|jpg|jpeg|png)')
+    ->name('products.images.show');
+
 require __DIR__.'/admin.php';
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemaps.index');

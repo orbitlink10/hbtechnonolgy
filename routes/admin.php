@@ -49,7 +49,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('revisions', RevisionController::class)->name('revisions.index');
             Route::get('products/import', [ProductController::class, 'importForm'])->name('products.import.form');
             Route::post('products/import', [ProductController::class, 'import'])->name('products.import');
-            Route::get('products/{product}/preview', [ProductController::class, 'preview'])->name('products.preview');
             Route::post('products/{product}/publish', [ProductController::class, 'publish'])->name('products.publish');
             Route::post('products/{product}/unpublish', [ProductController::class, 'unpublish'])->name('products.unpublish');
             Route::post('products/{product}/archive', [ProductController::class, 'archive'])->name('products.archive');

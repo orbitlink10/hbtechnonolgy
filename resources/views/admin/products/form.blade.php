@@ -18,7 +18,9 @@
                     <form method="post" action="{{ route('admin.products.archive', $product) }}">@csrf<button class="btn btn-secondary" type="submit">Archive</button></form>
                 @endcan
             @endif
-            <a href="{{ route('admin.products.preview', $product) }}" target="_blank" class="btn btn-secondary">Preview storefront</a>
+            @if($product->isPublished())
+                <a href="{{ route('products.show', $product) }}" target="_blank" rel="noopener" class="btn btn-secondary">View product</a>
+            @endif
             <a href="{{ route('admin.products.variants.index', $product) }}" class="btn btn-secondary">Variants ({{ $product->variants->count() }})</a>
             <a href="{{ route('admin.revisions.index', ['type' => 'product', 'id' => $product->id]) }}" class="btn btn-secondary">Revisions</a>
             @can('catalogue.manage')
@@ -356,7 +358,7 @@
                 <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     @forelse($product->images as $image)
                         <div class="rounded-lg border border-ink-200 p-2">
-                            <img src="{{ asset('storage/'.$image->path) }}" alt="{{ $image->alt }}" width="{{ $image->width }}" height="{{ $image->height }}" loading="lazy" class="h-28 w-full rounded object-contain">
+                            <img src="{{ $image->url() }}" alt="{{ $image->alt }}" width="{{ $image->width }}" height="{{ $image->height }}" loading="lazy" class="h-28 w-full rounded object-contain">
                             <p class="mt-1 line-clamp-2 text-xs text-ink-600">{{ $image->alt }}</p>
                             @if($image->is_primary)<span class="badge mt-1 bg-brand-50 text-brand-800">Primary</span>@endif
                             <form method="post" action="{{ route('admin.products.images.destroy', [$product, $image]) }}" class="mt-1" onsubmit="return confirm('Remove this image record?');">

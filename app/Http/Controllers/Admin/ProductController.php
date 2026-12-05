@@ -16,7 +16,6 @@ use App\Services\HtmlSanitizer;
 use App\Services\ImageService;
 use App\Services\InventoryService;
 use App\Services\RevisionService;
-use App\Services\SeoService;
 use App\Services\SkuGenerator;
 use App\Services\SlugService;
 use App\Support\Money;
@@ -191,27 +190,6 @@ class ProductController extends Controller
         $audit->log('product.archived', $product);
 
         return back()->with('success', 'Product archived.');
-    }
-
-    public function preview(Product $product, SeoService $seo)
-    {
-        $this->authorize('catalogue.view');
-        $product->load([
-            'brand', 'primaryCategory', 'categories', 'primaryImage', 'images', 'documents',
-            'activeVariants', 'attributeValues.attribute', 'attributeValues.attributeValue',
-            'faqs', 'approvedReviews', 'accessories', 'relatedProducts',
-        ]);
-
-        $crumbs = [['name' => 'Home', 'url' => '/'], ['name' => 'Preview', 'url' => '#']];
-        $meta = $seo->forProduct($product);
-        $meta['robots'] = 'noindex,nofollow';
-        $jsonLd = [];
-        $faqData = $product->faqs->map(fn ($faq) => ['question' => $faq->question, 'answer' => $faq->answer])->all();
-        $preview = true;
-        $selectedVariant = null;
-        $relatedProducts = collect();
-
-        return view('storefront.products.show', compact('product', 'selectedVariant', 'crumbs', 'meta', 'jsonLd', 'faqData', 'relatedProducts', 'preview'));
     }
 
     public function destroy(Product $product, AuditLogger $audit)
