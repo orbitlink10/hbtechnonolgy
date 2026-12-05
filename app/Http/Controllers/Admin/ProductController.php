@@ -208,8 +208,10 @@ class ProductController extends Controller
         $jsonLd = [];
         $faqData = $product->faqs->map(fn ($faq) => ['question' => $faq->question, 'answer' => $faq->answer])->all();
         $preview = true;
+        $selectedVariant = null;
+        $relatedProducts = collect();
 
-        return view('storefront.products.show', compact('product', 'crumbs', 'meta', 'jsonLd', 'faqData', 'preview'));
+        return view('storefront.products.show', compact('product', 'selectedVariant', 'crumbs', 'meta', 'jsonLd', 'faqData', 'relatedProducts', 'preview'));
     }
 
     public function destroy(Product $product, AuditLogger $audit)

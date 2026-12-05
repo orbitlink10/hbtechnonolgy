@@ -12,6 +12,25 @@ class PublicationWorkflowTest extends TestCase
 {
     use CreatesStoreData, RefreshDatabase;
 
+    public function test_admin_can_preview_a_draft_product(): void
+    {
+        $admin = $this->admin();
+        $product = $this->product([
+            'status' => Product::STATUS_DRAFT,
+            'published_at' => null,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.products.preview', $product))
+            ->assertOk()
+            ->assertSee($product->name)
+            ->assertSee('noindex,nofollow', false)
+            ->assertViewHas('selectedVariant', null)
+            ->assertViewHas('relatedProducts', fn ($products) => $products->isEmpty());
+
+        $this->get(route('products.show', $product))->assertNotFound();
+    }
+
     public function test_publish_requires_commercial_and_content_data(): void
     {
         $admin = $this->admin();
